@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mark-iam"
+version = "0.1.0"
+description = "Local-first identity and authorization service for Mark"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.116,<1",
+  "uvicorn[standard]>=0.35,<1",
+  "pydantic>=2.11,<3",
+  "pydantic-settings>=2.10,<3",
+  "sqlalchemy[asyncio]>=2.0.41,<3",
+  "alembic>=1.16,<2",
+  "aiosqlite>=0.21,<1",
+  "authlib>=1.6,<2",
+  "webauthn>=2.5,<3",
+  "argon2-cffi>=25.1,<26",
+  "cryptography>=50,<51",
+  "httpx>=0.28,<1",
+  "structlog>=25.4,<26",
+  "python-multipart>=0.0.20,<1",
+]
+
+[project.optional-dependencies]
+postgres = ["asyncpg>=0.30,<1"]
+redis = ["redis[hiredis]>=6,<7"]
+observability = [
+  "opentelemetry-api>=1.36,<2",
+  "opentelemetry-sdk>=1.36,<2",
+  "opentelemetry-instrumentation-fastapi>=0.57b0,<1",
+]
+test = [
+  "pytest>=9.0.3,<10",
+  "pytest-asyncio>=1.1,<2",
+  "pytest-cov>=6.2,<7",
+  "hypothesis>=6.136,<7",
+  "freezegun>=1.5,<2",
+]
+dev = [
+  "ruff>=0.12,<1",
+  "mypy>=1.17,<2",
+  "bandit>=1.8,<2",
+  "pip-audit>=2.9,<3",
+  "types-redis>=4.6,<5",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mark_iam"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --strict-config"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "S", "UP", "ASYNC"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[tool.bandit]
+exclude_dirs = ["tests"]

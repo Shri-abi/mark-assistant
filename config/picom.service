@@ -1,0 +1,11 @@
+[Unit]
+Description=Picom compositor (blur for Mark's glass overlay)
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/picom --config %h/.config/picom/picom.conf
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

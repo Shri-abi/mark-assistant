@@ -1,0 +1,50 @@
+{
+  "assistant_name": "Mark",
+  "wake_word": "hey mark",
+  "user_name": "there",
+  "location": "New York",
+  "siem_api": "http://localhost:8000",
+  "ollama_model": "llama3.2",
+  "ollama_url": "http://localhost:11434",
+  "voice_enabled": true,
+  "startup_greeting": true,
+  "safe_mode": true,
+  "auto_start": true,
+  "news_sources": {
+    "general": "http://feeds.bbci.co.uk/news/rss.xml",
+    "tech": "https://feeds.feedburner.com/TheHackersNews",
+    "political": "https://rss.politico.com/politics-news.rss",
+    "war": "https://feeds.reuters.com/reuters/worldNews",
+    "cybersecurity": "https://www.bleepingcomputer.com/feed/",
+    "stocks_news": "https://feeds.finance.yahoo.com/rss/2.0/headline",
+    "world": "https://feeds.reuters.com/reuters/topNews"
+  },
+  "watched_stocks": [
+    "SPY",
+    "QQQ",
+    "NVDA",
+    "AAPL",
+    "GOOGL",
+    "MSFT",
+    "AMZN",
+    "TSLA"
+  ],
+  "watched_crypto": [
+    "BTC-USD",
+    "ETH-USD",
+    "SOL-USD"
+  ],
+  "watched_metals": [
+    "GC=F",
+    "SI=F"
+  ],
+  "alert_keywords": [
+    "cyber attack",
+    "data breach",
+    "war escalation",
+    "sanctions",
+    "AI ban",
+    "market crash"
+  ],
+  "stock_alert_threshold": 3.0
+}

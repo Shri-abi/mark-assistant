@@ -1,0 +1,13 @@
+[Unit]
+Description=Mark AI background daemon (pollers, wake word, IPC for ask.py)
+After=graphical-session.target
+
+[Service]
+WorkingDirectory=%h/mark
+ExecStart=/usr/bin/python3 %h/mark/main.py --daemon
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=graphical-session.target

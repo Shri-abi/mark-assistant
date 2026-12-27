@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+venv/
+logs/
+memory/
+*.sock
+.env
+.pytest_cache/
+.DS_Store

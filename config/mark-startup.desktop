@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Mark Startup
+Comment=Imports the X session into systemd --user and (re)starts picom + the Mark daemon + the desktop dashboard
+Exec=sh -c "systemctl --user import-environment DISPLAY XAUTHORITY WAYLAND_DISPLAY 2>/dev/null; systemctl --user daemon-reload; systemctl --user restart picom.service mark-daemon.service mark-dashboard.service"
+X-GNOME-Autostart-enabled=true
+NoDisplay=true
